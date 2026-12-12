@@ -119,6 +119,33 @@ it there. TR-181 2.22 names the same thing `PortMapping`.
 
 The app does not need `Wan`, and should not be given it.
 
+### On RDK-B
+
+RDK-B's software module manager fetches a tar of an OCI bundle over
+HTTP, and an install passes the app no settings: they are in the bundle.
+The release's `portal-rdkb-arm64.tar` works as it is, with no password
+on the page. To set one, or any other setting, make a bundle around the
+released binary with [`rdkb/bundle.sh`](rdkb/bundle.sh), which needs
+`jq`:
+
+```bash
+rdkb/bundle.sh portal-aarch64-unknown-linux-musl arm64 portal.tar \
+  PORTAL_PASSWORD=<password>
+```
+
+Serve it from a host whose name has a dot in it, then:
+
+```
+Device.SoftwareModules.InstallDU(
+  URL="http://<host>/portal.tar",
+  UUID="<a UUID>",
+  ExecutionEnvRef="default")
+```
+
+The bundle shares the gateway's network, so the page is served on each
+of the gateway's addresses at the port, and binds in the Broker's
+sockets.
+
 ## Footprint
 
 | | |
@@ -177,6 +204,10 @@ Each architecture's image is also tagged by itself, `<version>-amd64`,
 cannot read a multi-architecture image. `images-by-architecture.txt` on
 the release lists them by digest, and each is signed.
 
+Each release also carries `portal-rdkb-arm64.tar` and
+`portal-rdkb-armv7.tar`, for RDK-B, which pulls no image: OCI bundles
+around the same binaries, in the same `SHA256SUMS` and attestations.
+
 ## Limitations
 
 - Releases before 0.2.0 were signed when the organisation was named
@@ -187,4 +218,7 @@ the release lists them by digest, and each is signed.
   paths read here says which interface is the WAN.
 - One connection at a time.
 - English only.
-- Not run through a reboot, on RDK-B, or on hardware.
+- Not run through a reboot, or on hardware. On RDK-B an app does not start again after a reboot until its
+  execution unit is set `Active`.
+- The armv7 RDK-B bundle has not been run. The template's has, as a
+  32-bit process on the 64-bit reference image.

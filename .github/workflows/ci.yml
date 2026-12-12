@@ -39,3 +39,8 @@ jobs:
             echo "$f $size bytes"
             [ "$size" -le "$budget" ] || { echo "$f is over the $budget byte budget"; exit 1; }
           done
+      - name: RDK-B bundles
+        run: |
+          rdkb/bundle.sh out/portal-aarch64-unknown-linux-musl arm64 portal-rdkb-arm64.tar
+          rdkb/bundle.sh out/portal-armv7-unknown-linux-musleabihf arm portal-rdkb-armv7.tar
+          tar -tvf portal-rdkb-arm64.tar
