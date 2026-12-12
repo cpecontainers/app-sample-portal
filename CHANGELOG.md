@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/cpecontainers/app-sample-portal/compare/v0.2.0...v0.3.0) (2026-12-12)
+
+
+### Added
+
+* every release carries RDK-B bundles for arm64 and armv7 ([#9](https://github.com/cpecontainers/app-sample-portal/issues/9)) ([57120c6](https://github.com/cpecontainers/app-sample-portal/commit/57120c6bad7adf1ce4d5f71962b425929167b126))
+
 ## [0.2.0](https://github.com/cpecontainers/app-sample-portal/compare/v0.1.1...v0.2.0) (2026-12-12)
 
 
