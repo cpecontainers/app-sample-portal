@@ -107,7 +107,7 @@ Device.SoftwareModules.InstallDU(
 
 The tag names the gateway's architecture. A release's plain tag,
 `<version>`, is a multi-architecture image, which prplOS 5.2.1 cannot
-pull; `<version>-amd64`, `<version>-arm64` and `<version>-armv7` each
+pull; `<version>-amd64`, `<version>-arm64`, `<version>-armv7` and `<version>-mips64` each
 name one architecture's image by itself.
 
 The container gets an address on the gateway's container bridge, and
@@ -152,6 +152,7 @@ sockets.
 |---|---|
 | Binary, armv7 | 406 KB |
 | Binary, aarch64 | 396 KB |
+| Binary, mips64 | 583 KB |
 | Binary, x86_64 and the image | 432 KB |
 | Resident memory, running on prplOS 5.2.1 | 340 KB |
 | Threads | 1 |
@@ -193,14 +194,14 @@ docker build --target binaries -o out .     # static binaries per architecture
 
 ## Releases
 
-Each release publishes static binaries for armv7, aarch64 and x86_64
+Each release publishes static binaries for armv7, aarch64, x86_64 and mips64
 with `SHA256SUMS` and a build provenance attestation each, and an image
 for the same architectures at
 `ghcr.io/cpecontainers/app-sample-portal:<version>`, signed with cosign's
 keyless signing. `image.txt` on the release gives the image by digest.
 
 Each architecture's image is also tagged by itself, `<version>-amd64`,
-`<version>-arm64` and `<version>-armv7`, for gateways whose puller
+`<version>-arm64`, `<version>-armv7` and `<version>-mips64`, for gateways whose puller
 cannot read a multi-architecture image. `images-by-architecture.txt` on
 the release lists them by digest, and each is signed.
 
