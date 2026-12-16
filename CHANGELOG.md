@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/cpecontainers/app-sample-portal/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### Added
+
+* a linux/mips64 build, for big-endian Octeon gateways ([#11](https://github.com/cpecontainers/app-sample-portal/issues/11)) ([f66e47f](https://github.com/cpecontainers/app-sample-portal/commit/f66e47f88a9a5a2b4194a74234d6113aed3dd3f9))
+
 ## [0.3.0](https://github.com/cpecontainers/app-sample-portal/compare/v0.2.0...v0.3.0) (2026-12-12)
 
 
