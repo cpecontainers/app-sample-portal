@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/cpecontainers/app-sample-portal/compare/v0.4.0...v0.4.1) (2026-12-22)
+
+
+### Fixed
+
+* stop when the gateway stops the app, on every runtime ([#13](https://github.com/cpecontainers/app-sample-portal/issues/13)) ([c3ec094](https://github.com/cpecontainers/app-sample-portal/commit/c3ec09474f780a61f40e9913d22100e9e934699f))
+
 ## [0.4.0](https://github.com/cpecontainers/app-sample-portal/compare/v0.3.0...v0.4.0) (2026-12-16)
 
 
