@@ -124,6 +124,9 @@ fn serve(stream: &mut TcpStream, cfg: &Config, cache: &mut Cache) {
 }
 
 fn main() {
+    // The app is its container's first process, which gets no stop
+    // signal unless it asks: without this a stop waits for the kill.
+    usp::stop::exit_on_signal();
     let cfg = match Config::from_env() {
         Ok(c) => c,
         Err(e) => {
